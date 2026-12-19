@@ -21,9 +21,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.res.painterResource
-import kotlinx.coroutines.launch
 import org.cssnr.parking.R
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -183,11 +181,18 @@ fun MapScreen(
             }
         }
 
-        LaunchedEffect(parkingPosition) {
-            val target = parkingPosition ?: return@LaunchedEffect
+        fun moveCameraTo(target: Position) {
+            // A queued click or effect can run after the map state has been closed,
+            // for example while navigating away from this screen. MapLibre throws
+            // IllegalStateException if a camera command is sent after closure.
+            if (mapState.isClosed) return
             mapState.moveCamera(CameraPosition(center = target, zoom = 17.0).toCameraUpdate())
         }
-        val cameraScope = rememberCoroutineScope()
+
+        LaunchedEffect(parkingPosition) {
+            val target = parkingPosition ?: return@LaunchedEffect
+            moveCameraTo(target)
+        }
 
         Box(
             modifier = Modifier
@@ -210,13 +215,7 @@ fun MapScreen(
                 ) {
                     if (parkingPosition != null) {
                         FloatingActionButton(
-                            onClick = {
-                                cameraScope.launch {
-                                    mapState.moveCamera(
-                                        CameraPosition(center = parkingPosition, zoom = 17.0).toCameraUpdate(),
-                                    )
-                                }
-                            },
+                            onClick = { moveCameraTo(parkingPosition) },
                         ) {
                             Icon(
                                 painter = painterResource(R.drawable.md_parking_sign_24px),
@@ -226,13 +225,7 @@ fun MapScreen(
                     }
                     if (userPosition != null) {
                         FloatingActionButton(
-                            onClick = {
-                                cameraScope.launch {
-                                    mapState.moveCamera(
-                                        CameraPosition(center = userPosition, zoom = 17.0).toCameraUpdate(),
-                                    )
-                                }
-                            },
+                            onClick = { moveCameraTo(userPosition) },
                         ) {
                             Icon(
                                 imageVector = Icons.Filled.MyLocation,
