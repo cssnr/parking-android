@@ -31,15 +31,15 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.maplibre.compose.camera.CameraPosition
-import org.maplibre.compose.expressions.dsl.const
-import org.maplibre.compose.layers.CircleLayer
+import org.maplibre.compose.expression.dsl.const
+import org.maplibre.compose.layer.CircleLayer
 import org.maplibre.compose.location.LocationPermission
 import org.maplibre.compose.location.rememberDefaultLocationProvider
 import org.maplibre.compose.location.rememberLocationState
 import org.maplibre.compose.map.MaplibreMap
 import org.maplibre.compose.map.rememberMapState
-import org.maplibre.compose.sources.GeoJsonData
-import org.maplibre.compose.sources.rememberGeoJsonSource
+import org.maplibre.compose.source.GeoJsonData
+import org.maplibre.compose.source.rememberGeoJsonSource
 import org.maplibre.compose.style.BaseStyle
 import org.maplibre.spatialk.geojson.Position
 import org.cssnr.parking.ui.AutomaticTrackingHeader
@@ -149,41 +149,43 @@ fun MapScreen(
         val mapState = rememberMapState(
             baseStyle = BaseStyle.Uri("https://tiles.openfreemap.org/styles/liberty"),
             initialCameraPosition = parkingPosition?.let {
-                CameraPosition(target = it, zoom = 17.0)
+                CameraPosition(center = it, zoom = 17.0)
             } ?: CameraPosition(),
         ) {
             if (parkingPosition != null) {
                 val parkingSource = rememberGeoJsonSource(
-                    GeoJsonData.JsonString(pointFeatureJson(parkingPosition)),
+                    data = GeoJsonData.JsonString(pointFeatureJson(parkingPosition)),
                 )
                 CircleLayer(
                     id = "parking",
                     source = parkingSource,
-                    color = const(Color(0xFFD32F2F)),
-                    radius = const(7.dp),
-                    strokeColor = const(Color.White),
-                    strokeWidth = const(2.dp),
-                )
+                ) {
+                    color = const(Color(0xFFD32F2F))
+                    radius = const(7.dp)
+                    strokeColor = const(Color.White)
+                    strokeWidth = const(2.dp)
+                }
             }
 
             if (userPosition != null) {
                 val userSource = rememberGeoJsonSource(
-                    GeoJsonData.JsonString(pointFeatureJson(userPosition)),
+                    data = GeoJsonData.JsonString(pointFeatureJson(userPosition)),
                 )
                 CircleLayer(
                     id = "user",
                     source = userSource,
-                    color = const(Color(0xFF1976D2)),
-                    radius = const(5.dp),
-                    strokeColor = const(Color.White),
-                    strokeWidth = const(2.dp),
-                )
+                ) {
+                    color = const(Color(0xFF1976D2))
+                    radius = const(5.dp)
+                    strokeColor = const(Color.White)
+                    strokeWidth = const(2.dp)
+                }
             }
         }
 
         LaunchedEffect(parkingPosition) {
             val target = parkingPosition ?: return@LaunchedEffect
-            mapState.setCameraPosition(CameraPosition(target = target, zoom = 17.0))
+            mapState.moveCamera(CameraPosition(center = target, zoom = 17.0).toCameraUpdate())
         }
         val cameraScope = rememberCoroutineScope()
 
@@ -210,8 +212,8 @@ fun MapScreen(
                         FloatingActionButton(
                             onClick = {
                                 cameraScope.launch {
-                                    mapState.setCameraPosition(
-                                        CameraPosition(target = parkingPosition, zoom = 17.0),
+                                    mapState.moveCamera(
+                                        CameraPosition(center = parkingPosition, zoom = 17.0).toCameraUpdate(),
                                     )
                                 }
                             },
@@ -226,8 +228,8 @@ fun MapScreen(
                         FloatingActionButton(
                             onClick = {
                                 cameraScope.launch {
-                                    mapState.setCameraPosition(
-                                        CameraPosition(target = userPosition, zoom = 17.0),
+                                    mapState.moveCamera(
+                                        CameraPosition(center = userPosition, zoom = 17.0).toCameraUpdate(),
                                     )
                                 }
                             },

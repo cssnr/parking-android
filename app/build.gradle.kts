@@ -16,7 +16,9 @@ plugins {
 android {
     namespace = "org.cssnr.parking"
     compileSdk {
-        version = release(37)
+        version = release(37) {
+            minorApiLevel = 2
+        }
     }
 
     defaultConfig {
@@ -88,7 +90,6 @@ dependencies {
         exclude(group = "com.google.auto.service", module = "auto-service")
     }
     implementation(libs.maplibre.compose)
-    runtimeOnly(libs.maplibre.compose.runtime.vulkan.android)
     implementation(libs.maplibre.location.runtime.gms)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
