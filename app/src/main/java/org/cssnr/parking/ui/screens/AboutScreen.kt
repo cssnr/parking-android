@@ -265,7 +265,9 @@ private fun ContributorsGroup(
     modifier: Modifier = Modifier,
 ) {
     Column(
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp),
     ) {
         Text(
             text = stringResource(R.string.about_contributors),
