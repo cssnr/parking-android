@@ -1,6 +1,8 @@
 package org.cssnr.parking.ui
 
+import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -190,7 +192,20 @@ fun ParKingApp() {
                     onNavigateToAbout = { navController.navigate(About) },
                 )
             }
-            composable<About> {
+            composable<About>(
+                enterTransition = {
+                    slideIntoContainer(
+                        AnimatedContentTransitionScope.SlideDirection.Left,
+                        animationSpec = tween(300),
+                    )
+                },
+                popExitTransition = {
+                    slideOutOfContainer(
+                        AnimatedContentTransitionScope.SlideDirection.Right,
+                        animationSpec = tween(300),
+                    )
+                },
+            ) {
                 AboutRoute(
                     onBack = { navController.navigateUp() },
                 )
