@@ -20,6 +20,7 @@ materialIcons = "1.7.8"
 composeUiTest = "1.13.1"
 acra = "5.14.2"
 maplibre = "0.22.0"
+materialKolor = "5.0.1"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -51,6 +52,7 @@ acra-http = { group = "ch.acra", name = "acra-http", version.ref = "acra" }
 acra-toast = { group = "ch.acra", name = "acra-toast", version.ref = "acra" }
 maplibre-compose = { group = "org.maplibre.compose", name = "maplibre-compose", version.ref = "maplibre" }
 maplibre-location-runtime-gms = { group = "org.maplibre.compose", name = "location-runtime-gms", version.ref = "maplibre" }
+material-kolor = { group = "com.materialkolor", name = "material-kolor", version.ref = "materialKolor" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
