@@ -3,6 +3,7 @@ package org.cssnr.parking.ui.screens
 import android.content.ClipData
 import android.content.Intent
 import android.graphics.BitmapFactory
+import android.os.Build
 import android.provider.Settings
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -200,7 +201,10 @@ fun AboutScreen(
                                 clipboard.setClipEntry(
                                     ClipData.newPlainText("Version", versionText).toClipEntry(),
                                 )
-                                snackbarHostState.showSnackbar("Version copied")
+                                // Android 13+ shows its own clipboard confirmation overlay.
+                                if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.S_V2) {
+                                    snackbarHostState.showSnackbar("Version copied")
+                                }
                             }
                         },
                     contentAlignment = Alignment.Center,
