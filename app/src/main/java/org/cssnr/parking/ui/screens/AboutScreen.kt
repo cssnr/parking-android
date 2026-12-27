@@ -203,7 +203,7 @@ fun AboutScreen(
                                 )
                                 // Android 13+ shows its own clipboard confirmation overlay.
                                 if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.S_V2) {
-                                    snackbarHostState.showSnackbar("Version copied")
+                                    snackbarHostState.showSnackbar("Copied: $versionText")
                                 }
                             }
                         },
