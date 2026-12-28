@@ -19,6 +19,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Chat
 import androidx.compose.material.icons.filled.BugReport
 import androidx.compose.material.icons.filled.ColorLens
 import androidx.compose.material.icons.filled.Contrast
@@ -80,6 +81,7 @@ fun SettingsRoute(
     trackingStatus: AutomaticTrackingStatus? = null,
     onTrackingStatusClick: () -> Unit = {},
     onNavigateToAbout: () -> Unit = {},
+    onNavigateToChat: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val acraInfoLink = stringResource(R.string.acra_info_link)
@@ -103,6 +105,7 @@ fun SettingsRoute(
         trackingStatus = trackingStatus,
         onTrackingStatusClick = onTrackingStatusClick,
         onAboutClick = onNavigateToAbout,
+        onChatClick = onNavigateToChat,
     )
 }
 
@@ -121,6 +124,7 @@ fun SettingsScreen(
     trackingStatus: AutomaticTrackingStatus? = null,
     onTrackingStatusClick: () -> Unit = {},
     onAboutClick: () -> Unit = {},
+    onChatClick: () -> Unit = {},
 ) {
     var showCrashReportingDialog by rememberSaveable { mutableStateOf(false) }
     val appName = stringResource(R.string.app_name)
@@ -245,6 +249,17 @@ fun SettingsScreen(
                                 showCrashReportingDialog = true
                             }
                         },
+                    ),
+                ),
+            )
+            SettingsGroup(
+                title = stringResource(R.string.settings_group_help),
+                tiles = listOf(
+                    SettingsTile.Link(
+                        icon = rememberVectorPainter(Icons.AutoMirrored.Filled.Chat),
+                        title = stringResource(R.string.settings_chat_support),
+                        summary = stringResource(R.string.settings_chat_support_summary),
+                        onClick = onChatClick,
                     ),
                 ),
             )
