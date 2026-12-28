@@ -183,6 +183,7 @@ If automatic tracking is unreliable, check all of the above permissions first.
 ## Suggested Support Response Style
 
 When helping users:
+
 - Ask which tab/screen they are on (Location, History, Automatic, Settings).
 - Confirm whether the issue is **"no record created"** vs **"record created but no location"**.
 - For automatic-tracking issues, verify: selected Bluetooth device, Automatic Parking enabled, Location permission, Background Location, Bluetooth permission, and Notifications (if expected).
