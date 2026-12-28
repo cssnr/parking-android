@@ -2,7 +2,6 @@ package org.cssnr.parking.chat
 
 import android.content.Context
 import java.io.File
-import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
 /**
