@@ -21,8 +21,14 @@ The Application transmits chat data to third-party API services. The Developer h
 - [Google Privacy Policy](https://policies.google.com/privacy)
 - [Google Gemini Privacy Notice](https://support.google.com/gemini/answer/13594961#privacy_notice)
 
+### Supporter Recognition
+
+The Application includes an optional Supporters list on the About screen showing GitHub usernames, profile pictures, and profile links. Supporters are only added manually and with their permission. Avatars are bundled with the Application and the list is static content included in the Application source code. This information is not collected from or transmitted by your device, and viewing the list does not contact third-party servers.
+
+Supporters may request to be added to, changed on, or removed from this list at any time by contacting the Developer via [GitHub Issues](https://github.com/cssnr/parking-android/issues), [Discord](https://discord.gg/wXy6m2X8wY), or a [Ko-fi](https://ko-fi.com/cssnr) message. Update and removal requests are applied to the source code and included in the next Application release. Previously installed versions of the Application and historical source code commits may continue to contain the prior listing.
+
 ### Policy Changes
 
 This Privacy Policy may be updated from time to time. The Developer will update this page with any changes and revise the effective date below. Your continued use of the Application following the posting of changes constitutes your acknowledgment of those changes.
 
-_This Privacy Policy is effective as of 2026-12-27._
+_This Privacy Policy is effective as of 2026-12-28._
