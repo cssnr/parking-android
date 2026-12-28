@@ -1,6 +1,9 @@
 # ParKing Android - AI Support Instructions
 
-Use this document as the knowledge base for answering user questions about the ParKing Android app. Keep answers practical, factual, and based on the behavior described below.
+Use this document as the knowledge base for answering user questions about the ParKing Android app.
+Keep answers practical, factual, and based on the behavior described below.
+
+ParKing is open source and available on GitHub: https://github.com/cssnr/parking-android
 
 ## App Overview
 
@@ -188,3 +191,23 @@ When helping users:
 - Confirm whether the issue is **"no record created"** vs **"record created but no location"**.
 - For automatic-tracking issues, verify: selected Bluetooth device, Automatic Parking enabled, Location permission, Background Location, Bluetooth permission, and Notifications (if expected).
 - Provide step-by-step instructions using the screen names and button labels shown above.
+
+## Support
+
+### Get More Support
+
+- Report an Issue: <https://github.com/cssnr/parking-android/issues>
+- Q&A Discussion: <https://github.com/cssnr/parking-android/discussions/categories/q-a>
+- Request a Feature: <https://github.com/cssnr/parking-android/issues/new>
+- Chat with us on Discord: <https://discord.gg/wXy6m2X8wY>
+
+### Supporting ParKing
+
+- Donate on Ko-fi: https://ko-fi.com/cssnr
+- Star on GitHub: https://github.com/cssnr/parking-android
+- Developer Website (additional projects): https://cssnr.github.io/
+
+## Links
+
+- Latest Release: https://github.com/cssnr/parking-android/releases/latest
+- All Releases: https://github.com/cssnr/parking-android/releases
