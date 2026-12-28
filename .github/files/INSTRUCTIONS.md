@@ -5,6 +5,16 @@ Keep answers practical, factual, and based on the behavior described below.
 
 ParKing is open source and available on GitHub: https://github.com/cssnr/parking-android
 
+## Suggested Support Response Style
+
+When helping users:
+
+- Ask which tab/screen they are on (Location, History, Automatic, Settings) and which app version they are using (Settings → About ParKing).
+- Confirm whether the issue is **"no record created"** vs **"record created but no location"**.
+- For automatic-tracking issues, verify: selected Bluetooth device, Automatic Parking enabled, Location permission, Background Location, Bluetooth permission, and Notifications (if expected).
+- Provide step-by-step instructions using the screen names and button labels shown above.
+- For bugs, crashes, or feature requests, point users to the support links at the bottom of this document.
+
 ## App Overview
 
 - **App name:** ParKing
@@ -15,6 +25,11 @@ ParKing is open source and available on GitHub: https://github.com/cssnr/parking
   3. When the phone disconnects from that Bluetooth device (typically when the car is turned off and the user walks away), ParKing records the parking event.
   4. ParKing attempts to get a current GPS/location fix and saves it to History.
 - **Main navigation tabs:** Location, History, Automatic, Settings.
+
+### Release Status
+
+- ParKing is in **early release for testing**. Expect frequent and possibly breaking changes.
+- Screens, settings, and behavior may differ between versions, so confirm the user's app version (Settings → **About ParKing**) before troubleshooting.
 
 ## Getting Started
 
@@ -36,7 +51,7 @@ ParKing is open source and available on GitHub: https://github.com/cssnr/parking
   - **Blue marker:** user's current location (if location permission is granted and available).
   - **Car button:** jumps the map to the parked car location.
   - **My location button:** jumps the map to the user's current location.
-- **Add parking location manually ( + button):**
+- **Add parking location manually (+ button):**
   - Tap the floating **+** button.
   - Confirm "Manually Park Car" / "Park car at your current location?".
   - ParKing uses the device's current location and saves a manual parking record.
@@ -182,17 +197,28 @@ If automatic tracking is unreliable, check all of the above permissions first.
 - Location accuracy depends on device GPS/network conditions and environment (underground garages can prevent a fix).
 - Manual parking saves the **current device location** at the time of save.
 - History retention pruning removes records older than the selected retention period (except when retention is Disabled).
+- Dropping a pin on the map for manual parking is **planned, not yet available**. Manual parking currently saves the device's current GPS location.
 
-## Suggested Support Response Style
+## AI Chat Support
 
-When helping users:
+- The app includes an optional in-app **Chat with Support** feature (Settings → **Chat with Support**) for help and questions about using ParKing.
+- Messages you send and the AI's replies are sent to the chat service and processed by third-party AI providers to generate responses. Those providers may log or record conversations.
+- Your current conversation is saved locally on your device so you can resume it later.
+- **Starting a new chat clears the local conversation.**
+- Full details: [Privacy Policy](https://github.com/cssnr/parking-android/blob/master/PRIVACY.md)
 
-- Ask which tab/screen they are on (Location, History, Automatic, Settings).
-- Confirm whether the issue is **"no record created"** vs **"record created but no location"**.
-- For automatic-tracking issues, verify: selected Bluetooth device, Automatic Parking enabled, Location permission, Background Location, Bluetooth permission, and Notifications (if expected).
-- Provide step-by-step instructions using the screen names and button labels shown above.
+## Crash Reporting
 
-## Links
+- ParKing uses [ACRA](https://github.com/ACRA/acra), an open-source crash reporting library. Reports are received by a self-hosted [Acrarium](https://github.com/F43nd1r/Acrarium) backend on the developer's own infrastructure, so crash data does not go to Google or other third-party services.
+- ACRA only sends reports when the app hits an **unhandled crash**. By default it collects only technical diagnostic context:
+  - The crash **stack trace**, plus app and Android versions
+  - Basic **device context**, such as device model and OS version
+  - A short extract of the app's **own logcat** (last ~200 lines)
+- It does **not** track usage or activity, collect a device identifier, or send system or other apps' logs. Reports are anonymized and sent directly to the developer's server.
+- **You can turn crash reporting on or off at any time** with the toggle in Settings → **Crash Reporting**. Disabling it may show a confirmation dialog.
+- More info: https://github.com/cssnr/parking-android#crash-reporting
+
+## Links and Resources
 
 ### Get Support
 
@@ -204,10 +230,12 @@ When helping users:
 ### Support ParKing
 
 - Donate on Ko-fi: https://ko-fi.com/cssnr
-- Star on GitHub: https://github.com/cssnr/parking-android
 - Developer Website (additional projects): https://cssnr.github.io/
 
-## General
+### General
 
+- GitHub Repository: https://github.com/cssnr/parking-android
+- Privacy Policy: https://github.com/cssnr/parking-android/blob/master/PRIVACY.md
+- Crash Reporting: https://github.com/cssnr/parking-android#crash-reporting
 - Latest Release: https://github.com/cssnr/parking-android/releases/latest
 - All Releases: https://github.com/cssnr/parking-android/releases
