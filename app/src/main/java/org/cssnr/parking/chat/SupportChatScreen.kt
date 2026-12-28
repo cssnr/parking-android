@@ -49,6 +49,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.tooling.preview.Preview
@@ -113,6 +115,15 @@ fun SupportChatScreen(
 ) {
     var showNewChatDialog by remember { mutableStateOf(false) }
     val listState = rememberLazyListState()
+    val inputFocusRequester = remember { FocusRequester() }
+
+    // With no history there's nothing to read, so open ready to type.
+    // With an existing conversation, keep the keyboard down so the history isn't covered.
+    LaunchedEffect(state.messages.isEmpty()) {
+        if (state.messages.isEmpty()) {
+            inputFocusRequester.requestFocus()
+        }
+    }
 
     // reverseLayout=true means index 0 is the newest/bottom message.
     val lastMessage = state.messages.lastOrNull()
@@ -237,7 +248,9 @@ fun SupportChatScreen(
                     value = state.input,
                     onValueChange = onInputChange,
                     placeholder = { Text(config.placeholder) },
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier
+                        .weight(1f)
+                        .focusRequester(inputFocusRequester),
                     maxLines = 4,
                     enabled = !state.isStreaming,
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
