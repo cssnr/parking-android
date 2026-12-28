@@ -219,7 +219,7 @@ If automatic tracking is unreliable, check all of the above permissions first.
 ## Crash Reporting
 
 - ParKing uses [ACRA](https://github.com/ACRA/acra), an open-source crash reporting library. Reports are received by a self-hosted [Acrarium](https://github.com/F43nd1r/Acrarium) backend on the developer's own infrastructure, so crash data does not go to Google or other third-party services.
-- ACRA only sends reports when the app hits an **unhandled crash**. By default it collects only technical diagnostic context:
+- ACRA only sends reports when the app hits an **unhandled crash**. By default, it collects only technical diagnostic context:
   - The crash **stack trace**, plus app and Android versions
   - Basic **device context**, such as device model and OS version
   - A short extract of the app's **own logcat** (last ~200 lines)
