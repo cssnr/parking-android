@@ -5,12 +5,15 @@ import java.io.IOException
 import java.io.InputStreamReader
 import java.net.HttpURLConnection
 import java.net.URL
+import java.util.concurrent.atomic.AtomicReference
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.isActive
+import kotlinx.coroutines.job
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonNull
@@ -40,10 +43,17 @@ internal object ChatClient {
     private const val READ_TIMEOUT_MS = 180_000
 
     fun stream(config: SupportChatConfig, request: ChatRequest): Flow<ChatEvent> = flow {
-        var connection: HttpURLConnection? = null
+        val activeConnection = AtomicReference<HttpURLConnection?>(null)
+        // readLine() blocks and won't observe coroutine cancellation, so disconnect the socket
+        // when the job is cancelled to make Stop immediate.
+        currentCoroutineContext().job.invokeOnCompletion { cause ->
+            if (cause is CancellationException) {
+                activeConnection.get()?.disconnect()
+            }
+        }
         try {
             val active = openConnection(config, request)
-            connection = active
+            activeConnection.set(active)
             BufferedReader(
                 InputStreamReader(active.inputStream, Charsets.UTF_8),
             ).use { reader ->
@@ -70,12 +80,18 @@ internal object ChatClient {
                     }
                 }
             }
-            emit(ChatEvent.Done)
+            if (currentCoroutineContext().isActive) {
+                emit(ChatEvent.Done)
+            }
         } catch (e: Exception) {
-            if (e is kotlinx.coroutines.CancellationException) throw e
-            emit(ChatEvent.Error(e.message ?: "Connection error"))
+            if (e is CancellationException) throw e
+            // A user-initiated stop disconnects the socket, which surfaces as an I/O error;
+            // don't report it as a chat error.
+            if (currentCoroutineContext().isActive) {
+                emit(ChatEvent.Error(e.message ?: "Connection error"))
+            }
         } finally {
-            connection?.disconnect()
+            activeConnection.getAndSet(null)?.disconnect()
         }
     }.flowOn(Dispatchers.IO)
 
