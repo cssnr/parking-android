@@ -113,6 +113,7 @@ dependencies {
     implementation(libs.maplibre.compose)
     implementation(libs.maplibre.location.runtime.gms)
     implementation(libs.material.kolor)
+    implementation(libs.markdown.renderer.m3)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     androidTestImplementation(libs.androidx.espresso.core)
