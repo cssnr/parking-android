@@ -18,6 +18,7 @@ data class SupportChatUiState(
     val input: String = "",
     val isStreaming: Boolean = false,
     val error: String? = null,
+    val isHistoryLoaded: Boolean = false,
 )
 
 /**
@@ -37,10 +38,22 @@ class SupportChatViewModel(
     private var resolvedInstructions: String? = null
     private var instructionsResolved = false
 
-    private val _state = MutableStateFlow(
-        SupportChatUiState(messages = store.load().messages.filter { it.text.isNotEmpty() || it.reasoning.isNotEmpty() }),
-    )
+    private val _state = MutableStateFlow(SupportChatUiState())
     val state: StateFlow<SupportChatUiState> = _state.asStateFlow()
+
+    init {
+        val myGeneration = generation
+        viewModelScope.launch(Dispatchers.IO) {
+            val messages = store.load().messages.filter { it.text.isNotEmpty() || it.reasoning.isNotEmpty() }
+            _state.update { state ->
+                if (generation == myGeneration && !state.isHistoryLoaded) {
+                    state.copy(messages = messages, isHistoryLoaded = true)
+                } else {
+                    state
+                }
+            }
+        }
+    }
 
     fun onInputChange(value: String) {
         _state.update { it.copy(input = value) }
@@ -114,7 +127,7 @@ class SupportChatViewModel(
         generation++
         streamJob?.cancel()
         streamJob = null
-        _state.value = SupportChatUiState()
+        _state.value = SupportChatUiState(isHistoryLoaded = true)
         persist(emptyList())
     }
 

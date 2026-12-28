@@ -34,8 +34,8 @@ internal class SupportChatStore(context: Context, storageKey: String) {
         }.onFailure { temp.delete() }
     }
 
-    @Synchronized
-    fun clear() {
-        file.delete()
-    }
+    // @Synchronized
+    // fun clear() {
+    //     file.delete()
+    // }
 }

@@ -119,8 +119,8 @@ fun SupportChatScreen(
 
     // With no history there's nothing to read, so open ready to type.
     // With an existing conversation, keep the keyboard down so the history isn't covered.
-    LaunchedEffect(state.messages.isEmpty()) {
-        if (state.messages.isEmpty()) {
+    LaunchedEffect(state.isHistoryLoaded, state.messages.isEmpty()) {
+        if (state.isHistoryLoaded && state.messages.isEmpty()) {
             inputFocusRequester.requestFocus()
         }
     }
