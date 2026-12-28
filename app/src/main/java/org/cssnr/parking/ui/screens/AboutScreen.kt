@@ -220,7 +220,7 @@ fun AboutScreen(
             }
             Spacer(modifier = Modifier.height(32.dp))
             SettingsGroup(
-                title = stringResource(R.string.settings_group_links),
+                title = stringResource(R.string.settings_group_resources),
                 tiles = listOf(
                     SettingsTile.Link(
                         icon = rememberVectorPainter(Icons.Filled.PrivacyTip),

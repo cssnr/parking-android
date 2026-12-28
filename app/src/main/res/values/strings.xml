@@ -37,7 +37,7 @@
     <string name="settings_chat_support_summary">Start or continue a chat</string>
 
     <!-- About -->
-    <string name="settings_group_links">Links</string>
+    <string name="settings_group_resources">Resources</string>
     <string name="about_privacy_policy">Privacy Policy</string>
     <string name="about_privacy_policy_summary">How your data is handled</string>
     <string name="settings_group_about">About</string>
