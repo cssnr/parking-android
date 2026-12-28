@@ -205,7 +205,6 @@ If automatic tracking is unreliable, check all of the above permissions first.
 - Messages you send and the AI's replies are sent to the chat service and processed by third-party AI providers to generate responses. Those providers may log or record conversations.
 - Your current conversation is saved locally on your device so you can resume it later.
 - **Starting a new chat clears the local conversation.**
-- Full details: [Privacy Policy](https://github.com/cssnr/parking-android/blob/master/PRIVACY.md)
 
 ## Crash Reporting
 
