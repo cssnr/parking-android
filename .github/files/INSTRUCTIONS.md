@@ -192,22 +192,22 @@ When helping users:
 - For automatic-tracking issues, verify: selected Bluetooth device, Automatic Parking enabled, Location permission, Background Location, Bluetooth permission, and Notifications (if expected).
 - Provide step-by-step instructions using the screen names and button labels shown above.
 
-## Support
+## Links
 
-### Get More Support
+### Get Support
 
 - Report an Issue: <https://github.com/cssnr/parking-android/issues>
 - Q&A Discussion: <https://github.com/cssnr/parking-android/discussions/categories/q-a>
 - Request a Feature: <https://github.com/cssnr/parking-android/issues/new>
 - Chat with us on Discord: <https://discord.gg/wXy6m2X8wY>
 
-### Supporting ParKing
+### Support ParKing
 
 - Donate on Ko-fi: https://ko-fi.com/cssnr
 - Star on GitHub: https://github.com/cssnr/parking-android
 - Developer Website (additional projects): https://cssnr.github.io/
 
-## Links
+## General
 
 - Latest Release: https://github.com/cssnr/parking-android/releases/latest
 - All Releases: https://github.com/cssnr/parking-android/releases
