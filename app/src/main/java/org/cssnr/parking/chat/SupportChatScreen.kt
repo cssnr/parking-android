@@ -362,7 +362,7 @@ private fun MessageBubble(message: ChatMessage) {
                             AssistantMarkdown(message.text, textColor)
                         }
                     }
-                } else if (!isUser) {
+                } else if (!isUser && message.reasoning.isBlank()) {
                     CircularProgressIndicator(
                         modifier = Modifier.size(16.dp),
                         strokeWidth = 2.dp,

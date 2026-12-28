@@ -44,7 +44,7 @@ class SupportChatViewModel(
     init {
         val myGeneration = generation
         viewModelScope.launch(Dispatchers.IO) {
-            val messages = store.load().messages.filter { it.text.isNotEmpty() || it.reasoning.isNotEmpty() }
+            val messages = store.load().messages.filter { it.text.isNotEmpty() }
             _state.update { state ->
                 if (generation == myGeneration && !state.isHistoryLoaded) {
                     state.copy(messages = messages, isHistoryLoaded = true)
@@ -100,9 +100,7 @@ class SupportChatViewModel(
             } finally {
                 if (generation == myGeneration) {
                     val finalMessages = _state.value.messages.filterNot {
-                        it.role == ChatMessage.Role.ASSISTANT &&
-                            it.text.isEmpty() &&
-                            it.reasoning.isEmpty()
+                        it.role == ChatMessage.Role.ASSISTANT && it.text.isEmpty()
                     }
                     _state.update {
                         it.copy(
