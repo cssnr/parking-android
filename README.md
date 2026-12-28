@@ -132,6 +132,10 @@ If you run into any issues or need help getting started, please do one of the fo
 [![Discussions](https://img.shields.io/badge/discussions-blue?style=for-the-badge&logo=livechat&logoColor=white)](https://github.com/cssnr/parking-android/discussions)
 [![Discord](https://img.shields.io/badge/discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/wXy6m2X8wY)
 
+## AI Chat Support
+
+AI finish this...
+
 ## Crash Reporting
 
 Without crash reporting, fixing a bug requires you to:
