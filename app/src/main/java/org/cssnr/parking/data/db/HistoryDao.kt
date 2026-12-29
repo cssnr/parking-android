@@ -25,4 +25,13 @@ interface HistoryDao {
 
     @Query("DELETE FROM history WHERE timestamp < :cutoff")
     suspend fun deleteOlderThan(cutoff: Long): Int
+
+    @Query("SELECT COUNT(*) FROM history")
+    suspend fun count(): Int
+
+    @Query("SELECT COUNT(*) FROM history WHERE latitude IS NULL OR longitude IS NULL")
+    suspend fun countWithoutLocation(): Int
+
+    @Query("SELECT * FROM history ORDER BY timestamp DESC LIMIT 1")
+    suspend fun getLatest(): History?
 }

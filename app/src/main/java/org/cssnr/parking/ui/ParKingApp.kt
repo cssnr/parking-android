@@ -44,6 +44,7 @@ import androidx.navigation.toRoute
 import org.cssnr.parking.BuildConfig
 import org.cssnr.parking.chat.SupportChatConfig
 import org.cssnr.parking.chat.SupportChatRoute
+import org.cssnr.parking.chat.buildSupportContext
 import org.cssnr.parking.ui.navigation.About
 import org.cssnr.parking.ui.navigation.Automatic
 import org.cssnr.parking.ui.navigation.History
@@ -234,6 +235,7 @@ fun ParKingApp() {
                     config = SupportChatConfig(
                         endpoint = BuildConfig.CHAT_URL,
                         authorization = BuildConfig.CHAT_AUTH.ifBlank { null },
+                        contextProvider = { context -> buildSupportContext(context) },
                     ),
                     onBack = { navController.navigateUp() },
                 )

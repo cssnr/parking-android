@@ -35,8 +35,8 @@ class SupportChatViewModel(
     private val store = SupportChatStore(application, config.storageKey)
     private var streamJob: Job? = null
     private var generation = 0
-    private var resolvedInstructions: String? = null
-    private var instructionsResolved = false
+    private var baseInstructions: String? = null
+    private var baseInstructionsLoaded = false
 
     private val _state = MutableStateFlow(SupportChatUiState())
     val state: StateFlow<SupportChatUiState> = _state.asStateFlow()
@@ -150,16 +150,32 @@ class SupportChatViewModel(
         }
     }
 
-    /** Loads the bundled instructions file once. */
+    /**
+     * Loads the bundled instructions file once and appends fresh context from
+     * [SupportChatConfig.contextProvider] on each request so permissions, settings,
+     * and device state reflect the moment the message was sent.
+     */
     private suspend fun resolveInstructions(): String? {
-        if (instructionsResolved) return resolvedInstructions
         val app = getApplication<Application>()
-        resolvedInstructions = withContext(Dispatchers.IO) {
-            runCatching {
-                app.assets.open("INSTRUCTIONS.md").bufferedReader().use { it.readText() }.trim()
-            }.getOrNull()?.takeIf { it.isNotEmpty() }
+        if (!baseInstructionsLoaded) {
+            baseInstructions = withContext(Dispatchers.IO) {
+                runCatching {
+                    app.assets.open("INSTRUCTIONS.md").bufferedReader().use { it.readText() }.trim()
+                }.getOrNull()?.takeIf { it.isNotEmpty() }
+            }
+            baseInstructionsLoaded = true
         }
-        instructionsResolved = true
-        return resolvedInstructions
+        val contextSection = config.contextProvider?.let { provider ->
+            try {
+                provider(app).orEmpty().trim().takeIf { it.isNotEmpty() }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                null
+            }
+        }
+        return listOfNotNull(baseInstructions, contextSection)
+            .joinToString("\n\n")
+            .ifBlank { null }
     }
 }

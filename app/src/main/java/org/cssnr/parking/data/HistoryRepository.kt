@@ -29,4 +29,10 @@ class HistoryRepository(database: AppDatabase) {
      * setting; null retention (Disabled) means don't call this at all.
      */
     suspend fun prune(cutoff: Long): Int = historyDao.deleteOlderThan(cutoff)
+
+    suspend fun count(): Int = historyDao.count()
+
+    suspend fun countWithoutLocation(): Int = historyDao.countWithoutLocation()
+
+    suspend fun getLatest(): History? = historyDao.getLatest()
 }
