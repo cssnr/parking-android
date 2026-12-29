@@ -19,6 +19,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Chat
 import androidx.compose.material.icons.filled.BugReport
 import androidx.compose.material.icons.filled.ColorLens
 import androidx.compose.material.icons.filled.Contrast
@@ -27,7 +28,6 @@ import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedButton
@@ -38,12 +38,11 @@ import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.rememberSliderState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -80,6 +79,7 @@ fun SettingsRoute(
     trackingStatus: AutomaticTrackingStatus? = null,
     onTrackingStatusClick: () -> Unit = {},
     onNavigateToAbout: () -> Unit = {},
+    onNavigateToChat: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val acraInfoLink = stringResource(R.string.acra_info_link)
@@ -103,10 +103,10 @@ fun SettingsRoute(
         trackingStatus = trackingStatus,
         onTrackingStatusClick = onTrackingStatusClick,
         onAboutClick = onNavigateToAbout,
+        onChatClick = onNavigateToChat,
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(
     settings: SettingsState,
@@ -121,6 +121,7 @@ fun SettingsScreen(
     trackingStatus: AutomaticTrackingStatus? = null,
     onTrackingStatusClick: () -> Unit = {},
     onAboutClick: () -> Unit = {},
+    onChatClick: () -> Unit = {},
 ) {
     var showCrashReportingDialog by rememberSaveable { mutableStateOf(false) }
     val appName = stringResource(R.string.app_name)
@@ -249,6 +250,17 @@ fun SettingsScreen(
                 ),
             )
             SettingsGroup(
+                title = stringResource(R.string.settings_group_help),
+                tiles = listOf(
+                    SettingsTile.Link(
+                        icon = rememberVectorPainter(Icons.AutoMirrored.Filled.Chat),
+                        title = stringResource(R.string.settings_chat_support),
+                        summary = stringResource(R.string.settings_chat_support_summary),
+                        onClick = onChatClick,
+                    ),
+                ),
+            )
+            SettingsGroup(
                 title = stringResource(R.string.settings_group_about),
                 tiles = listOf(
                     SettingsTile.Link(
@@ -342,23 +354,24 @@ private fun HistoryDurationSlider(
     modifier: Modifier = Modifier,
 ) {
     val coerced = value.coerceIn(0, labels.lastIndex)
-    val valueRange = 0f..labels.lastIndex.toFloat()
-    var sliderValue by remember { mutableFloatStateOf(coerced.toFloat()) }
+    val sliderState = rememberSliderState(
+        value = coerced.toFloat(),
+        steps = labels.size - 2,
+        trackRange = 0f..labels.lastIndex.toFloat(),
+    )
     LaunchedEffect(coerced) {
-        sliderValue = coerced.toFloat()
+        sliderState.value = coerced.toFloat()
     }
     Column(modifier = modifier.fillMaxWidth()) {
         Slider(
-            value = sliderValue,
-            onValueChange = { sliderValue = it },
-            valueRange = valueRange,
-            steps = labels.size - 2,
+            state = sliderState,
+            onValueChange = { sliderState.value = it },
             onValueChangeFinished = {
-                onSelect(sliderValue.roundToInt().coerceIn(0, labels.lastIndex))
+                onSelect(sliderState.value.roundToInt().coerceIn(0, labels.lastIndex))
             },
         )
         Text(
-            text = labels[sliderValue.roundToInt().coerceIn(0, labels.lastIndex)],
+            text = labels[sliderState.value.roundToInt().coerceIn(0, labels.lastIndex)],
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.primary,
         )
@@ -387,8 +400,14 @@ private fun SeedColorPicker(
     enabled: Boolean,
     onSeedHueChange: (Float) -> Unit,
 ) {
-    var hue by remember(seedHue) { mutableFloatStateOf(seedHue) }
-    val preview = seedColorForHue(hue)
+    val sliderState = rememberSliderState(
+        value = seedHue,
+        trackRange = 0f..360f,
+    )
+    LaunchedEffect(seedHue) {
+        sliderState.value = seedHue
+    }
+    val preview = seedColorForHue(sliderState.value)
     val hex = String.format("#%06X", 0xFFFFFF and preview.toArgb())
 
     Column(
@@ -421,11 +440,10 @@ private fun SeedColorPicker(
                 .background(Brush.horizontalGradient(HUE_GRADIENT)),
         ) {
             Slider(
-                value = hue,
-                onValueChange = { hue = it },
-                onValueChangeFinished = { onSeedHueChange(hue) },
-                valueRange = 0f..360f,
+                state = sliderState,
+                onValueChange = { sliderState.value = it },
                 enabled = enabled,
+                onValueChangeFinished = { onSeedHueChange(sliderState.value) },
                 colors = SliderDefaults.colors(
                     activeTrackColor = Color.Transparent,
                     inactiveTrackColor = Color.Transparent,
@@ -437,7 +455,6 @@ private fun SeedColorPicker(
 
 private val HUE_GRADIENT: List<Color> = (0..360 step 30).map { seedColorForHue(it.toFloat()) }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ThemeModeSelector(
     selected: ThemeMode,
@@ -449,7 +466,9 @@ private fun ThemeModeSelector(
         ThemeMode.LIGHT to stringResource(R.string.settings_theme_light),
     )
     SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-        options.forEachIndexed { index, (mode, label) ->
+        options.forEachIndexed { index, option ->
+            val mode = option.first
+            val label = option.second
             SegmentedButton(
                 selected = selected == mode,
                 onClick = { onSelect(mode) },

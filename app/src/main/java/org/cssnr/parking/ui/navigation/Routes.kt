@@ -26,3 +26,6 @@ data object Settings
 
 @Serializable
 data object About
+
+@Serializable
+data object SupportChat

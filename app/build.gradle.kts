@@ -40,6 +40,10 @@ android {
         buildConfigField("String", "ACRA_URI", "\"${secretProperties.getProperty("acra.uri") ?: ""}\"")
         buildConfigField("String", "ACRA_USER", "\"${secretProperties.getProperty("acra.user") ?: ""}\"")
         buildConfigField("String", "ACRA_PASS", "\"${secretProperties.getProperty("acra.pass") ?: ""}\"")
+
+        // Support Chat - any cssnr/chat-server deployment; auth is the full header value, e.g. "Basic Abc123="
+        buildConfigField("String", "CHAT_URL", "\"${secretProperties.getProperty("chat.url") ?: ""}\"")
+        buildConfigField("String", "CHAT_AUTH", "\"${secretProperties.getProperty("chat.auth") ?: ""}\"")
     }
 
     buildTypes {
@@ -61,6 +65,22 @@ android {
         compose = true
         buildConfig = true
     }
+    sourceSets {
+        getByName("main") {
+            assets.directories.add("build/generated/chatAssets")
+        }
+    }
+}
+
+// Bundle INSTRUCTIONS.md as an app asset for chat knowledge.
+val syncChatKnowledge = tasks.register<Copy>("syncChatKnowledge") {
+    description = "Bundle INSTRUCTIONS.md as an app asset for chat knowledge."
+    from(rootProject.file(".github/files/INSTRUCTIONS.md"))
+    into(layout.buildDirectory.dir("generated/chatAssets"))
+}
+
+tasks.named("preBuild") {
+    dependsOn(syncChatKnowledge)
 }
 
 dependencies {
@@ -77,6 +97,7 @@ dependencies {
     implementation(libs.play.services.location)
     // implementation(libs.androidx.core.splashscreen)
     implementation(libs.kotlinx.serialization.core)
+    implementation(libs.kotlinx.serialization.json)
     ksp(libs.androidx.room3.compiler)
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.graphics)
@@ -92,6 +113,7 @@ dependencies {
     implementation(libs.maplibre.compose)
     implementation(libs.maplibre.location.runtime.gms)
     implementation(libs.material.kolor)
+    implementation(libs.markdown.renderer.m3)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     androidTestImplementation(libs.androidx.espresso.core)

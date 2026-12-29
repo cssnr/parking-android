@@ -31,8 +31,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Language
+import androidx.compose.material.icons.filled.PrivacyTip
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -76,7 +76,6 @@ fun AboutRoute(
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AboutScreen(
     onBack: () -> Unit,
@@ -91,6 +90,7 @@ fun AboutScreen(
     val websiteUrl = "https://cssnr.com"
     val discordUrl = "https://discord.gg/wXy6m2X8wY"
     val kofiUrl = "https://ko-fi.com/cssnr"
+    val privacyUrl = "https://github.com/cssnr/parking-android/blob/master/PRIVACY.md"
 
     Scaffold(
         topBar = {
@@ -217,6 +217,22 @@ fun AboutScreen(
                 }
             }
             Spacer(modifier = Modifier.height(32.dp))
+            SettingsGroup(
+                title = stringResource(R.string.settings_group_resources),
+                tiles = listOf(
+                    SettingsTile.Link(
+                        icon = rememberVectorPainter(Icons.Filled.PrivacyTip),
+                        title = stringResource(R.string.about_privacy_policy),
+                        summary = stringResource(R.string.about_privacy_policy_summary),
+                        onClick = {
+                            context.startActivity(
+                                Intent(Intent.ACTION_VIEW, privacyUrl.toUri())
+                            )
+                        },
+                    ),
+                ),
+            )
+            Spacer(modifier = Modifier.height(16.dp))
             SettingsGroup(
                 title = stringResource(R.string.settings_group_about),
                 tiles = listOf(

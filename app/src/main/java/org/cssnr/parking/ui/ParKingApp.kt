@@ -41,12 +41,16 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
-import org.cssnr.parking.ui.navigation.Automatic
+import org.cssnr.parking.BuildConfig
+import org.cssnr.parking.chat.SupportChatConfig
+import org.cssnr.parking.chat.SupportChatRoute
 import org.cssnr.parking.ui.navigation.About
+import org.cssnr.parking.ui.navigation.Automatic
 import org.cssnr.parking.ui.navigation.History
 import org.cssnr.parking.ui.navigation.Location
 import org.cssnr.parking.ui.navigation.MapDetail
 import org.cssnr.parking.ui.navigation.Settings
+import org.cssnr.parking.ui.navigation.SupportChat
 import org.cssnr.parking.ui.screens.AboutRoute
 import org.cssnr.parking.ui.screens.AutomaticRoute
 import org.cssnr.parking.ui.screens.HistoryRoute
@@ -80,11 +84,12 @@ fun ParKingApp() {
         }
     }
 
-    // About is a drill-in from Settings. Animate the bar instead of
+    // About and Support Chat are drill-ins from Settings. Animate the bar instead of
     // adding/removing it instantly, otherwise Scaffold's innerPadding
     // snaps and the outgoing/incoming content jumps.
-    val isAbout = currentDestination?.hasRoute(About::class) == true
-    val showBottomBar = !isAbout
+    val isDrillIn = currentDestination?.hasRoute(About::class) == true ||
+        currentDestination?.hasRoute(SupportChat::class) == true
+    val showBottomBar = !isDrillIn
 
     Scaffold(
         contentWindowInsets = ScaffoldDefaults.contentWindowInsets
@@ -101,11 +106,11 @@ fun ParKingApp() {
             ) {
             NavigationBar {
                 Destination.entries.forEach { destination ->
-                    // Keep Settings highlighted while About is on top so the
+                    // Keep Settings highlighted while a drill-in is on top so the
                     // selection does not flicker out during the slide-away.
                     val selected = currentDestination?.hierarchy
                         ?.any { it.hasRoute(destination.route::class) } == true ||
-                        (isAbout && destination == Destination.SETTINGS)
+                        (isDrillIn && destination == Destination.SETTINGS)
                     NavigationBarItem(
                         selected = selected,
                         onClick = {
@@ -190,6 +195,7 @@ fun ParKingApp() {
                     trackingStatus = trackingStatus,
                     onTrackingStatusClick = onTrackingStatusClick,
                     onNavigateToAbout = { navController.navigate(About) },
+                    onNavigateToChat = { navController.navigate(SupportChat) },
                 )
             }
             composable<About>(
@@ -207,6 +213,28 @@ fun ParKingApp() {
                 },
             ) {
                 AboutRoute(
+                    onBack = { navController.navigateUp() },
+                )
+            }
+            composable<SupportChat>(
+                enterTransition = {
+                    slideIntoContainer(
+                        AnimatedContentTransitionScope.SlideDirection.Left,
+                        animationSpec = tween(300),
+                    )
+                },
+                popExitTransition = {
+                    slideOutOfContainer(
+                        AnimatedContentTransitionScope.SlideDirection.Right,
+                        animationSpec = tween(300),
+                    )
+                },
+            ) {
+                SupportChatRoute(
+                    config = SupportChatConfig(
+                        endpoint = BuildConfig.CHAT_URL,
+                        authorization = BuildConfig.CHAT_AUTH.ifBlank { null },
+                    ),
                     onBack = { navController.navigateUp() },
                 )
             }
