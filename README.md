@@ -137,7 +137,7 @@ If you run into any issues or need help getting started, please do one of the fo
 The app includes an optional in-app support chat for help and to ask questions about the application and its usage.
 
 When you use the chat, the messages you send and the AI's replies are sent to the chat service and processed by third-party AI providers to generate a response.
-To help diagnose issues, basic app and device context (versions, device/Android info, permission and setting states, and parking record counts) is attached to each message; GPS coordinates, street addresses, and Bluetooth MAC addresses are not included.
+To help diagnose issues, basic app and device diagnostic information is attached to each message; GPS coordinates, street addresses, and Bluetooth MAC addresses are not included.
 Your current conversation is also saved locally on your device so you can pick it up later, and you can start a new chat at any time to clear the local conversation.
 
 For more details, see the [Privacy Policy](PRIVACY.md).
