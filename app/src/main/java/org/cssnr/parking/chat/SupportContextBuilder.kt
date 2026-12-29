@@ -17,7 +17,6 @@ import org.cssnr.parking.BuildConfig
 import org.cssnr.parking.R
 import org.cssnr.parking.data.AutomaticRepository
 import org.cssnr.parking.data.HistoryRepository
-import org.cssnr.parking.data.ParkingNotifier
 import org.cssnr.parking.data.SettingsRepository
 import org.cssnr.parking.data.db.AppDatabase
 import java.text.SimpleDateFormat
@@ -119,12 +118,15 @@ suspend fun buildSupportContext(context: Context): String = withContext(Dispatch
     }
     val notificationsEnabledInSystem = NotificationManagerCompat.from(appContext)
         .areNotificationsEnabled()
-    val notificationsPermissionLabel = when {
-        !ParkingNotifier.hasNotificationPermission(appContext) && notificationsEnabledInSystem ->
-            "Not granted (POST_NOTIFICATIONS denied)"
-        !ParkingNotifier.hasNotificationPermission(appContext) ->
-            "Not granted (notifications disabled in system settings)"
-        else -> "Granted (notifications enabled)"
+    val notificationsPermissionLabel = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        val runtimeGranted = appContext.isPermissionGranted(Manifest.permission.POST_NOTIFICATIONS)
+        when {
+            runtimeGranted && notificationsEnabledInSystem -> "Granted (notifications enabled)"
+            runtimeGranted -> "Runtime permission granted, but notifications disabled in system settings"
+            else -> "Not granted"
+        }
+    } else {
+        if (notificationsEnabledInSystem) "Enabled" else "Disabled in system notification settings"
     }
     val bluetoothRadioLabel = when (bluetoothRadioEnabled) {
         null -> "Unknown (Bluetooth permission not granted)"
