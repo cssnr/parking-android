@@ -6,6 +6,8 @@ This Privacy Policy applies to ParKing Android (the "Application"), developed by
 
 The Application includes an optional AI Chat Support feature. When you use the chat, the messages you send and the AI's responses are transmitted to the Developer's chat service and processed by third-party AI API services. These services may log and record conversations.
 
+To help diagnose issues, each chat message also includes basic app and device diagnostic information. GPS coordinates, street addresses, and Bluetooth MAC addresses are not included.
+
 ### Data Storage
 
 A copy of your active chat conversation is stored locally on your device so you can resume it later. You can clear the local conversation at any time by starting a new chat in the app.

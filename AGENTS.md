@@ -42,3 +42,24 @@ Do NOT run task lint/compile/debug/release/bundle every turn unless it is REQUIR
 To test on a device use the `adb` command. If no devices are running and attached, ask the user to do this!
 
 DO NOT uninstall the application to clear data, use: `adb shell pm clear`
+
+## Keeping AI Chat Context in Sync
+
+When adding, removing, or updating a setting (or permission/tracking logic), keep these files in sync so AI Chat Support stays accurate:
+
+| What changed                        | Files to update                                                                                                                                                           |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Setting value or default            | `data/SettingsRepository.kt` or `data/AutomaticRepository.kt` (under `app/src/main/java/org/cssnr/parking/`) — source of truth                                            |
+| Setting label or options            | `app/src/main/res/values/strings.xml`, `SettingsScreen.kt` (in `ui/screens/`), and `chat/SupportContextBuilder.kt` (`historyLabels` for Prune History is duplicated here) |
+| Auto-collected context sent to AI   | `chat/SupportContextBuilder.kt` (`buildSupportContext` — formats all context fields)                                                                                      |
+| Tracking status or permission rules | `ui/AutomaticTrackingStatus.kt` and `data/ParkingRecorder.kt` — mirror logic changes in `chat/SupportContextBuilder.kt`                                                   |
+| History summary fields/queries      | `data/db/HistoryDao.kt` and `data/HistoryRepository.kt`                                                                                                                   |
+
+Also, always update:
+
+1. `.github/files/INSTRUCTIONS.md` — setting names, options, defaults, and troubleshooting steps. If context fields change, also update **Auto-Collected Context (In-App Chat)** and **AI Chat Support**. (Bundled into assets automatically by `syncChatKnowledge` in `app/build.gradle.kts`.)
+2. `README.md` and `PRIVACY.md` (AI Chat Support sections) — if what data is sent to the chat service changes.
+
+Never include GPS coordinates, street addresses, or Bluetooth MAC addresses in `buildSupportContext`.
+
+After Kotlin changes run `task test`. After Markdown changes run `task format` then `task check`.
